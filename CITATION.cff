@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this project in your research, please cite it using the information below."
+title: "Comparative Numerical Analysis of the One-Dimensional Heat Equation Using FDM and PINNs"
+authors:
+  - family-names: Maqbool
+    given-names: Ayesha
+type: software
+repository-code: "https://github.com/ayeshamabool/PINN-Heat-Equation"
+keywords:
+  - Finite Difference Method
+  - Physics-Informed Neural Networks
+  - Heat Equation
+  - Numerical Analysis
+  - Scientific Machine Learning
+  - Partial Differential Equations
