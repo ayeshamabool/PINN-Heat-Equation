@@ -48,171 +48,246 @@ The 1D Heat Equation describes how temperature evolves over time in a rod:
 
 ---
 
+
 ## ⚙️ Method 1: Finite Difference Method (FDM)
 
-The classical numerical benchmark.
+The classical numerical method for solving the one-dimensional heat equation.
 
-- **Grid:** 100 spatial points, 2500 time points
-- **Stability:** r = α * dt / dx² ≈ 0.3922 — Stable (r < 0.5)
+- Scheme: Explicit Forward-Time Central-Space (FTCS)
+- Spatial Grid: 100 points
+- Time Grid: 2500 points
+- Thermal Diffusivity: α = 0.1
+- Stability Parameter: r ≈ 0.392197
+- Stability Condition: Satisfied (r ≤ 0.5)
 
-The rod is discretized into grid points. Temperature at the next time step is computed from its neighbours using finite difference approximations.
+A grid-refinement study was performed using 25, 50, 100, and 200 spatial intervals. The results demonstrate second-order spatial convergence.
 
 ---
 
 ## 🤖 Method 2: Physics-Informed Neural Network (PINN)
 
-The physics-informed approach uses a neural network trained with the governing heat equation and its initial and boundary conditions.
+A physics-informed deep learning approach that approximates the solution using the governing PDE and its initial and boundary conditions.
 
-- **Architecture:** Fully Connected Neural Network
-- **Optimizer:** Adam
-- **Loss:** PDE Loss + Initial Condition Loss + Boundary Condition Loss
-- **Training Approach:** Physics-based training using collocation points.
+- Architecture: Fully Connected Neural Network (2-50-50-50-1)
+- Activation: Tanh
+- Optimizer: Adam
+- Learning Rate: 0.001
+- Training Epochs: 1000
+- Training Points: 2000 interior collocation points
+- Loss Function: PDE Residual + Initial Condition Loss + Boundary Condition Loss
 
-**The network takes spatial position and time as inputs and predicts temperature. Automatic differentiation is used to calculate the derivatives required by the heat equation. The training process minimizes the PDE residual and the errors in the initial and boundary conditions.**
----
+Automatic differentiation is used to calculate the temporal and spatial derivatives required by the heat equation.
 
 ---
 
 ## 📐 Analytical Solution
 
-**The Exact Truth. The Final Benchmark.**
+The analytical solution provides an exact benchmark for validating both numerical approaches.
 
-Every method can claim accuracy — only this equation can prove it.
+For the one-dimensional heat equation with initial condition
+\(u(x,0)=\sin(\pi x)\) and homogeneous Dirichlet boundary conditions:
 
-**Ground Truth:**
-`u(x,t) = exp(-0.1 * pi^2 * t) * sin(pi*x)`
+\[
+u(x,t)=e^{-0.1\pi^2t}\sin(\pi x)
+\]
 
-> **FDM proved itself against it. PINN proved itself against it.**
-> **This is not an approximation. This is the answer.**
+This exact solution is used to evaluate the numerical accuracy of both FDM and PINN.
+
+**Validation approach:** Both methods are compared against the same analytical reference solution using the Relative L2 Error.
+
 ---
 
-## 🏆 Results
+## 🏆 Results and Numerical Validation
 
-The numerical performance of both methods was evaluated.
+Both numerical methods were evaluated against the analytical exact solution using the Relative L2 Error.
 
-| Method | Evaluation | Result |
-| :--- | :--- | :--- |
-| PINN | Final training loss | 0.00009 |
-| PINN | Reported relative L2 error | Approximately 0.47% |
-| FDM | Stability parameter | r ≈ 0.3922 |
-| FDM | Stability condition | Satisfied (r ≤ 0.5) |
+| Method | Evaluation Metric | Result |
+|---|---|---:|
+| FDM | Relative L2 Error | 0.01942% |
+| PINN | Relative L2 Error | 0.28849% |
+| PINN | Final Training Loss | 0.000074 |
+| FDM | Stability Parameter | r ≈ 0.392197 |
+| FDM | Stability Condition | Satisfied (r ≤ 0.5) |
 
-The PINN error represents the reported difference between its predicted solution and the reference solution under the selected evaluation setup.
+### Grid Refinement and Convergence Study
 
-The explicit FDM scheme satisfies its stability condition for the selected numerical parameters.
+| Spatial Intervals (Nx) | Grid Spacing (dx) | Relative L2 Error |
+|---:|---:|---:|
+| 25 | 0.040 | 0.18073% |
+| 50 | 0.020 | 0.04548% |
+| 100 | 0.010 | 0.01137% |
+| 200 | 0.005 | 0.00284% |
 
-A further grid-refinement study can be used to investigate numerical convergence and accuracy.
----
+**Observation:** Halving the spatial grid spacing reduces the error by approximately a factor of four, demonstrating second-order spatial convergence.
+
+### Discussion
+
+- FDM achieved a lower relative error than PINN in this experiment.
+- PINN also produced a close approximation to the analytical solution.
+- Grid refinement confirmed the expected second-order spatial convergence of the FDM scheme.
+- Both approaches were evaluated against the same analytical reference solution.
+
 
 ## 📊 Conclusion
 
-**⚡ FDM proved accuracy. 🧠 PINN proved intelligence.**
+This project compares two approaches for solving the one-dimensional heat equation: the classical Finite Difference Method (FDM) and the Physics-Informed Neural Network (PINN).
 
-FDM is fast, stable, and nearly perfect for this problem.
-PINN is different — it learned the solution with zero data. Only physics.
+FDM achieved a Relative L2 Error of 0.01942% on the common evaluation grid, while PINN achieved 0.28849%. The grid-refinement study also demonstrated the expected second-order spatial convergence of the FDM scheme.
 
-That is the real power of Physics-Informed AI.
+The PINN approximated the solution using the governing heat equation and its initial and boundary conditions, without requiring labeled solution data.
 
-**Classical methods solve equations. AI learns them. ✨**
-
----
-
+This comparison highlights the strengths of both approaches: FDM provides high numerical accuracy for this problem, while PINNs offer a physics-based machine-learning framework for solving differential equations.
 ---
 
 ## 📊 Results Images
 
-### Figure 1: Temperature Evolution Over Time
+### Figure 1: FDM Temperature Evolution Over Time
+
 The temperature profile gradually decays as heat diffuses from the center toward the boundaries.
-![Project](Project.png)
 
-### Figure 2: FDM vs PINN vs Analytical Solution
-At `t = 1.0`, all three solutions overlap, confirming the accuracy of both methods.
-![Project1](Project1.png)
+![FDM Temperature Evolution](FDM_Result.png)
 
-### Figure 3: PINN Training Loss Convergence
-The total loss converges to `0.00009`, demonstrating successful learning of the underlying physics.
-![project01](project01.png)
+### Figure 2: FDM vs Analytical Solution
 
-## 📁 Files
+The numerical FDM solution is compared with the analytical exact solution to evaluate its accuracy.
+
+![FDM vs Analytical Solution](FDM%20vs%20Analytical%20Solution.png)
+
+### Figure 3: FDM vs PINN vs Analytical Solution
+
+This visualization compares both numerical methods against the analytical exact solution on a common evaluation grid.
+
+![FDM vs PINN vs Analytical Solution](FDM%20vs%20PINN%20vs%20Analytical%20Solution.png)
+
+### Figure 4: PINN Training Loss Convergence
+
+The PINN training loss decreases throughout training and reaches a final value of `0.000074`, demonstrating successful learning of the underlying physics.
+
+![PINN Training Loss](PINN_Training_Loss.png)
+
+### Figure 5: PINN vs FDM Analytical Comparison
+
+This visualization presents the PINN and FDM predictions alongside the analytical reference solution.
+
+![PINN FDM Analytical Comparison](PINN_FDM_Analytical_Comparison.png)
+---
+
+## 📁 Repository Structure
+
+The repository contains the numerical implementations, experimental visualizations, and documentation for the FDM–PINN heat equation study.
 
 | File | Description |
 | :--- | :--- |
-| `FDM-Heat-Equation-Solver.ipynb` | Initial Version |
-| `FDM_Heat_Equation_Solver_Updated_Step1.ipynb` | ⭐ **Refined Final Version - Recommended** |
-| `PINN_Heat_Equation.ipynb` | PINN Implementation |
-| `Project.png` | Figure 1 - Temperature Evolution |
-| `Project1.png` | Figure 2 - FDM vs PINN vs Analytical |
-| `project01.png` | Figure 3 - PINN Training Loss |
-| `README.md` | Project Documentation |
-| `SECURITY.md` | Security Policy |
+| `FDM_Heat_Equation_Solver.ipynb` | **Final FDM and PINN implementation, numerical validation, and comparison experiments** |
+| `PINN_Heat_Equation (1).ipynb` | Separate PINN implementation |
+| `FDM_Result.png` | FDM temperature evolution |
+| `FDM vs Analytical Solution.png` | FDM validation against the analytical solution |
+| `FDM vs PINN vs Analytical Solution.png` | Three-way numerical comparison |
+| `PINN_Training_Loss.png` | PINN training loss convergence |
+| `PINN_FDM_Analytical_Comparison.png` | PINN and FDM comparison with the analytical reference |
+| `README.md` | Project overview, methodology, results, and documentation |
+| `SECURITY.md` | Repository security policy |
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Technologies and Tools
 
-| Technology | Purpose |
+The project combines numerical computing, scientific machine learning, and visualization technologies.
+
+| Technology | Application |
 | :--- | :--- |
-| **Python 3.10** | Programming Language |
-| **PyTorch** | Deep Learning Framework for PINN |
-| **NumPy** | Numerical Computation for FDM |
-| **Matplotlib** | Data Visualization |
-| **Google Colab** | Cloud Computing Platform |
+| **Python 3.10+** | Core programming language |
+| **PyTorch** | PINN architecture, optimization, and automatic differentiation |
+| **NumPy** | Numerical arrays and FDM computations |
+| **Matplotlib** | Temperature profiles, convergence plots, and numerical comparisons |
+| **Google Colab** | Cloud-based development and experimentation |
+| **Jupyter Notebook** | Reproducible computational experiments |
+
 ---
 
-## 🚀 How To Run
+## 🚀 Installation and Execution
 
 ### Option 1: Google Colab (Recommended)
 
-1. Open any `.ipynb` file in Google Colab.
-2. Select **Runtime -> Run All**.
-3. All results and plots will be generated automatically.
+1. Open the required `.ipynb` notebook in the repository.
+2. Select **Open in Colab** or upload the notebook to Google Colab.
+3. Select **Runtime → Run all**.
+4. Allow the cells to execute to reproduce the numerical results and visualizations.
 
-No installation is required when using Google Colab. All dependencies are pre-installed.
+Google Colab provides a convenient environment for running the experiments without configuring a local Python environment.
 
-### Option 2: Local Installation
+### Option 2: Run Locally
+
+Clone the repository:
 
 ```bash
-pip install torch numpy matplotlib jupyter nootebook
+git clone https://github.com/ayeshamabool/PINN-Heat-Equation.git
+cd PINN-Heat-Equation
 ```
-**Requirements:**
 
-- Python 3.10
+Install the required dependencies:
+
+```bash
+pip install numpy matplotlib torch jupyter notebook
+```
+
+Launch Jupyter Notebook:
+
+```bash
+jupyter notebook
+```
+
+Open the desired notebook and execute its cells sequentially.
+
+**Requirements:**
+- Python 3.10 or later
 - PyTorch
 - NumPy
 - Matplotlib
+- Jupyter Notebook
 
 ---
 
-## 🔮 Future Work
-**This is just the beginning. 1D is solved — next is the real world.**
-- [ ] Extend to the Two-Dimensional (2D) Heat Equation
-- [ ] Compare with Implicit Schemes (Crank-Nicolson Method)
-- [ ] Investigate Alternative Neural Network Architectures
-- [ ] Solve the Non-Linear Heat Equation
-- [ ] Apply PINNs to Real-World Engineering Problems
-- [ ] Investigate Adaptive Collocation Point Sampling
+## 🔬 Future Research Directions
+
+This project establishes a computational foundation for extending classical numerical methods and physics-informed learning to more challenging differential equations.
+
+Potential extensions include:
+
+- [ ] **Two-Dimensional Heat Transfer:** Extend the numerical and PINN frameworks to 2D heat equations.
+- [ ] **Advanced Numerical Schemes:** Implement and compare implicit methods, including Crank–Nicolson.
+- [ ] **Enhanced PINN Architectures:** Investigate deeper networks, adaptive architectures, and alternative activation functions.
+- [ ] **Adaptive Collocation Sampling:** Improve PINN accuracy through residual-based adaptive point selection.
+- [ ] **Nonlinear Heat Equations:** Investigate nonlinear diffusion and temperature-dependent thermal properties.
+- [ ] **Complex Boundary Conditions:** Explore Neumann, Robin, and mixed boundary conditions.
+- [ ] **Engineering Applications:** Apply physics-informed learning to practical heat-transfer and engineering problems.
 
 ---
 
 ## 📚 References
 
-- Raissi, M., Perdikaris, P., & Karniadakis, G. E. (2019). Physics-Informed Neural Networks. *Journal of Computational Physics*.
-- Fourier's Law of Heat Conduction
-- Finite Difference Methods for Partial Differential Equations
+1. Raissi, M., Perdikaris, P., & Karniadakis, G. E. (2019). Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. *Journal of Computational Physics, 378*, 686–707. https://doi.org/10.1016/j.jcp.2018.10.045
+
+2. Burden, R. L., & Faires, J. D. *Numerical Analysis*. Cengage Learning.
+
+3. Fourier's Law of Heat Conduction and the classical theory of transient heat diffusion.
 
 ---
 
-<div align="center">
-
-## ✍️👩‍💻 Author 
+## ✍️ Author
 
 ### Ayesha Maqbool
 
-**BS Mathematics | Bahauddin Zakariya University, Multan**
+**Final-Year BS Mathematics Student**  
+Bahauddin Zakariya University, Multan, Pakistan
 
-*Where Mathematics Meets Artificial Intelligence.*
+**Research Interests:** Applied Mathematics · Numerical Analysis · Partial Differential Equations · Scientific Machine Learning · Physics-Informed Neural Networks
+
+*Exploring the intersection of mathematical modeling, numerical computation, and artificial intelligence.*
 
 ---
+
+*Classical numerical methods and physics-informed learning — one equation, two computational perspectives.*
 
 **Built with Physics. Solved with AI. Validated with Mathematics.**
 
