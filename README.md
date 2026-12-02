@@ -52,10 +52,8 @@ The 1D Heat Equation describes how temperature evolves over time in a rod:
 
 The classical numerical benchmark.
 
-- **Scheme:** Explicit Forward-Time Central-Space (FTCS)
-- **Grid:** 101 spatial points, 1000 time steps
-- **Stability:** `r = α * dt / dx² = 0.1` — Stable (`r < 0.5`)
-- **Accuracy:** **99.99%**
+- **Grid:** 100 spatial points, 2500 time points
+- **Stability:** r = α * dt / dx² ≈ 0.3922 — Stable (r < 0.5)
 
 The rod is discretized into grid points. Temperature at the next time step is computed from its neighbours using finite difference approximations.
 
@@ -63,16 +61,14 @@ The rod is discretized into grid points. Temperature at the next time step is co
 
 ## 🤖 Method 2: Physics-Informed Neural Network (PINN)
 
-The modern AI approach — trained without any data.
+The physics-informed approach uses a neural network trained with the governing heat equation and its initial and boundary conditions.
 
 - **Architecture:** Fully Connected Neural Network
 - **Optimizer:** Adam
 - **Loss:** PDE Loss + Initial Condition Loss + Boundary Condition Loss
-- **Training Data:** **Zero — Physics Laws Only**
-- **Accuracy:** **99.53%**
+- **Training Approach:** Physics-based training using collocation points.
 
-The network is given only the governing equation. It learns the physics itself to discover the solution.
-
+**The network takes spatial position and time as inputs and predicts temperature. Automatic differentiation is used to calculate the derivatives required by the heat equation. The training process minimizes the PDE residual and the errors in the initial and boundary conditions.**
 ---
 
 ---
@@ -91,16 +87,21 @@ Every method can claim accuracy — only this equation can prove it.
 ---
 
 ## 🏆 Results
-**Numbers Don't Lie. Both Methods Delivered.**
-| Method | Result |
-| :--- | :--- |
-| **PINN Final Loss** | **0.00009** |
-| **PINN Error** | **~0.47% (Relative L2 Error)** |
-| **PINN Accuracy** | **99.53%** |
-| **FDM Stability** | **100% Stable (r = 0.3922)** |
-| **FDM Accuracy** | **Excellent - Error decreases with grid refinement** |
-**Verdict: Classical proved its reliability. AI proved its future.**
 
+The numerical performance of both methods was evaluated.
+
+| Method | Evaluation | Result |
+| :--- | :--- | :--- |
+| PINN | Final training loss | 0.00009 |
+| PINN | Reported relative L2 error | Approximately 0.47% |
+| FDM | Stability parameter | r ≈ 0.3922 |
+| FDM | Stability condition | Satisfied (r ≤ 0.5) |
+
+The PINN error represents the reported difference between its predicted solution and the reference solution under the selected evaluation setup.
+
+The explicit FDM scheme satisfies its stability condition for the selected numerical parameters.
+
+A further grid-refinement study can be used to investigate numerical convergence and accuracy.
 ---
 
 ## 📊 Conclusion
