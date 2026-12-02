@@ -5,10 +5,12 @@
 
 **Classical Method vs AI Method — Same Equation, Two Worlds.**
 
-[Python](https://img.shields.io/badge/Python-3.10-3776AB?style=for-the-badge&logo=python)
-[PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch)
-[Accuracy](https://img.shields.io/badge/Accuracy-99.53%25-success?style=for-the-badge)
-[Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c?logo=pytorch&logoColor=white)
+![FDM](https://img.shields.io/badge/Method-FDM-green)
+![PINN](https://img.shields.io/badge/Method-PINN-purple)
+![Numerical Analysis](https://img.shields.io/badge/Field-Numerical%20Analysis-orange)
+![Status](https://img.shields.io/badge/Status-Research%20Project-success)
 
 </div>
 
